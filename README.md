@@ -5,7 +5,7 @@ Programa simples que transforma letras de músicas em inglês em cartões Anki c
 ## Como usar
 
 1. **Coloque o arquivo de letras** na pasta `input/` (formato `.txt`, uma linha por verso)
-2. **Execute:** `./run.sh`
+2. **Execute:** `./run.sh` (primeira vez configura automaticamente)
 3. **Carregue o arquivo** clicando em "Abrir arquivo"
 4. O programa traduz automaticamente cada linha para português
 5. **Edite a prévia** se necessário (formato: `English|Portuguese`)
@@ -19,25 +19,32 @@ Programa simples que transforma letras de músicas em inglês em cartões Anki c
 
 ## Instalação
 
+Nenhuma instalação necessária! Na primeira execução, o script configura automaticamente:
+
 ```bash
-cd ~/Documents/lyrics_anki
-source venv/bin/activate
-pip install -r requirements.txt
+./run.sh
+```
+
+Pronto. Aguarde a mensagem "Ambiente pronto!" e o programa abrirá.
+
+Próximas execuções:
+```bash
+./run.sh
 ```
 
 ## Estrutura
 
 ```
-lyrics_anki/
-├── run.sh           # Execute para abrir o programa
-├── src/             # Código-fonte
-│   ├── main.py      # Interface (tkinter)
-│   ├── leitor.py    # Lê letras em inglês
-│   ├── tradutor.py  # Traduz para português
-│   └── exportador.py # Exporta para Anki
-├── input/           # Coloque suas letras aqui
-├── output/          # Arquivos gerados (padrão)
-└── requirements.txt # Dependências
+projeto_extens-o_2/
+├── run.sh               # Execute para abrir o programa
+├── requirements.txt     # Dependências (instaladas automaticamente)
+├── src/                 # Código-fonte
+│   ├── main.py          # Interface (tkinter)
+│   ├── leitor.py        # Lê letras em inglês
+│   ├── tradutor.py      # Traduz para português
+│   └── exportador.py    # Exporta para Anki
+├── input/               # Coloque suas letras aqui
+└── output/              # Arquivos gerados (padrão)
 ```
 
 ## Formato de entrada
@@ -73,3 +80,4 @@ Where everything was as fresh as the bright blue sky|Onde tudo era tão fresco q
 - Você pode editar as traduções na prévia antes de salvar
 - Linhas vazias são ignoradas automaticamente
 - Caracteres acentuados e CJK (chinês, japonês) são preservados
+- Funciona em Windows, macOS e Linux (qualquer distribuição)

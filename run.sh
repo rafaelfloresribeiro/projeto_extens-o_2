@@ -1,5 +1,7 @@
 #!/bin/bash
-cd ~/Documents/lyrics_anki/projeto_extens-o_2
+
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+cd "$SCRIPT_DIR"
 
 if [ ! -d "venv" ]; then
     echo "Configurando ambiente pela primeira vez..."
